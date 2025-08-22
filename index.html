@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html ng-app="restApiApp">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS REST API with Local Storage</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin: 20px 0;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        /* Add Form */
+        form {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        form input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border 0.3s;
+        }
+
+        form input:focus {
+            border-color: #007bff;
+        }
+
+        form button {
+            padding: 8px 15px;
+            background: #007bff;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        form button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Student List */
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 400px;
+            margin: auto;
+        }
+
+        li {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.5s ease;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        li button {
+            margin-left: 5px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        li button:hover {
+            transform: scale(1.1);
+        }
+
+        li button:nth-child(1) {
+            background: #ffc107;
+            color: black;
+        }
+
+        li button:nth-child(2) {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Edit Form */
+        div[ng-if] {
+            width: 400px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        div[ng-if] h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+
+        div[ng-if] form {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        div[ng-if] form input {
+            width: 100%;
+        }
+
+        /* ✨ Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body ng-controller="MainController">
+    <h2>Student REST API </h2>
+
+    <!-- Add Student Form -->
+    <form ng-submit="addStudent()">
+        <input type="text" ng-model="newStudent.name" placeholder="Name" required>
+        <input type="number" ng-model="newStudent.age" placeholder="Age" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!-- Student List -->
+    <ul>
+        <li ng-repeat="student in students track by $index">
+            {{student.name}} ({{student.age}} years)
+            <button ng-click="editStudent($index)">Edit</button>
+            <button ng-click="deleteStudent($index)">Delete</button>
+        </li>
+    </ul>
+
+    <!-- Edit Student Form -->
+    <div ng-if="editIndex !== null">
+        <h3>Edit Student</h3>
+        <form ng-submit="updateStudent()">
+            <input type="text" ng-model="editStudentData.name" required>
+            <input type="number" ng-model="editStudentData.age" required>
+            <button type="submit">Update</button>
+            <button type="button" ng-click="cancelEdit()">Cancel</button>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
